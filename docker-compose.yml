@@ -12,8 +12,8 @@ services:
 
   evidence-logger:
     build:
-      context: ./services/evidence_logger
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: services/evidence_logger/Dockerfile
     environment:
       EVIDENCE_LOG_DIR: /app/logs
     volumes:
@@ -23,8 +23,8 @@ services:
 
   ingestion:
     build:
-      context: ./services/ingestion
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: services/ingestion/Dockerfile
     environment:
       FACTORY_INBOX_DIR: /app/inbox
       FACTORY_EVIDENCE_LOGGER_URL: http://evidence-logger:9000/events
@@ -37,8 +37,8 @@ services:
 
   rag-api:
     build:
-      context: ./services/rag
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: services/rag/Dockerfile
     environment:
       FACTORY_EVIDENCE_LOGGER_URL: http://evidence-logger:9000/events
     ports:
@@ -50,8 +50,8 @@ services:
 
   ui:
     build:
-      context: ./services/ui
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: services/ui/Dockerfile
     ports:
       - "3000:3000"
     depends_on:

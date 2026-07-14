@@ -115,6 +115,26 @@ curl -X POST http://localhost:8000/rag/query \
 
 You should see a stubbed answer and citations in the response, and `QueryEvent` / `AnswerEvent` records in `data/logs/evidence-*.jsonl`.
 
+### 4.4 Portfolio restart behavior
+
+When this project is started through Evidence Bridge's Docker portfolio
+recovery utility, the long-running `db`, `evidence-logger`, `rag-api`, and
+`ui` services start in the portfolio's dependency order. The portfolio checks
+`http://localhost:8000/healthz` and `http://localhost:3000/healthz` before it
+reports this project ready.
+
+`ingestion` is intentionally a one-shot task, not a permanent web service. Run
+it only when an inbox scan is desired:
+
+```bash
+docker compose run --rm ingestion
+```
+
+The Docker images use the repository root as their build context so every
+service can import the shared `services/common` event contract. Do not change a
+service back to an isolated build context unless its Dockerfile is also changed
+to carry those shared modules.
+
 ---
 
 ## 5. Configuration
@@ -209,4 +229,3 @@ See the `docs/` directory for more detailed design notes:
 ```
 
 ```
-

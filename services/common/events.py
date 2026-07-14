@@ -107,5 +107,5 @@ def make_event(event: BaseEvent, *, service: str) -> Dict[str, Any]:
     This is the only function other services should use to emit events.
     """
     event.service = service
-    return event.model_dump()
+    return event.model_dump(mode="json")
   
