@@ -1,0 +1,10 @@
+project: local-ai-factory
+ports:
+  - service: rag-api
+    port: 8030
+    url: http://localhost:8030/healthz
+    notes: Local AI Factory RAG API; container port remains 8000.
+  - service: ui
+    port: 3030
+    url: http://localhost:3030/healthz
+    notes: Local AI Factory UI; container port remains 3000.

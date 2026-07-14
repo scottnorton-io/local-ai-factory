@@ -42,7 +42,7 @@ services:
     environment:
       FACTORY_EVIDENCE_LOGGER_URL: http://evidence-logger:9000/events
     ports:
-      - "8000:8000"
+      - "${FACTORY_RAG_PORT:-8030}:8000"
     depends_on:
       - evidence-logger
     networks:
@@ -53,7 +53,7 @@ services:
       context: .
       dockerfile: services/ui/Dockerfile
     ports:
-      - "3000:3000"
+      - "${FACTORY_UI_PORT:-3030}:3000"
     depends_on:
       - rag-api
     networks:
